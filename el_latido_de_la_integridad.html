@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Latido de la Integridad: Infografía Interactiva LaCardio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #fefefefe; /* Gris claro de fondo solicitado */
+            scroll-behavior: smooth;
+        }
+        
+        /* Paleta de Colores Solicitada */
+        .color-primary-bg { background-color: #002d72; }
+        .color-primary-text { color: #002d72; }
+        .color-accent-bg { background-color: #e40046; }
+        .color-accent-text { color: #e40046; }
+        .color-neutral-bg { background-color: #fefefefe; }
+
+        /* Contenedor seguro para recorte de personajes desde la hoja de sprites mediante etiqueta IMG */
+        .sprite-wrapper {
+            position: relative;
+            background-color: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid #002d72;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 15px -3px rgba(0, 45, 114, 0.1);
+        }
+        .sprite-wrapper:hover {
+            transform: translateY(-5px);
+            border-color: #e40046;
+            box-shadow: 0 20px 25px -5px rgba(228, 0, 70, 0.2);
+        }
+
+        /* Estructura para el fondo fluido del pulso cardíaco de la ruta */
+        .pulse-heart-line {
+            stroke-dasharray: 12;
+            animation: pulse-flow 18s linear infinite;
+        }
+        @keyframes pulse-flow {
+            to {
+                stroke-dashoffset: -1000;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-900 antialiased bg-[#fefefefe]">
+
+    <div id="alert-banner" class="bg-gradient-to-r from-[#002d72] to-blue-900 text-white py-3.5 px-4 relative z-50 shadow-md border-b-2 border-[#e40046]">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3 text-sm">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-heart-pulse text-[#e40046] text-xl animate-pulse"></i>
+                <p><strong>Carga Segura de Recursos:</strong> Esta página carga las imágenes locales desde tu carpeta para asegurar total compatibilidad visual y estabilidad de red.</p>
+            </div>
+            <button onclick="document.getElementById('alert-banner').remove()" class="bg-[#e40046] hover:bg-rose-700 text-white px-4 py-1.5 rounded-full text-xs font-bold transition">
+                Entendido, cerrar ×
+            </button>
+        </div>
+    </div>
+
+    <header class="bg-gradient-to-b from-[#002d72] to-slate-950 text-white py-14 px-4 relative overflow-hidden shadow-xl border-b-[6px] border-[#e40046]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_15%_35%,rgba(228,0,70,0.18),transparent)]"></div>
+        <div class="max-w-6xl mx-auto flex flex-col items-center text-center relative z-10">
+            <div class="bg-[#e40046] text-white text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-full mb-5 shadow-lg animate-pulse flex items-center gap-2">
+                <i class="fa-solid fa-ribbon text-white"></i> Soy Integridad LaCardio
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-tight uppercase">
+                El Latido de la Integridad
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-200 mt-4 font-light max-w-3xl">
+                Ruta interactiva de contratación, compras y transparencia de LaCardio. Sigue el camino con nuestro equipo ético.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-16 relative">
+        
+        <!-- SVG Camino de Conexión de la Ruta (Fondo en pantallas grandes) -->
+        <div class="hidden lg:block absolute inset-0 z-0">
+            <svg class="w-full h-full" viewBox="0 0 1200 3500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 600, 100 C 600, 450, 250, 450, 250, 900 C 250, 1350, 950, 1350, 950, 1800 C 950, 2250, 250, 2250, 250, 2700 C 250, 3150, 600, 3150, 600, 3450" 
+                      stroke="#002d72" stroke-width="45" stroke-linecap="round" opacity="0.12"/>
+                <path class="pulse-heart-line" d="M 600, 100 C 600, 450, 250, 450, 250, 900 C 250, 1350, 950, 1350, 950, 1800 C 950, 2250, 250, 2250, 250, 2700 C 250, 3150, 600, 3150, 600, 3450" 
+                      stroke="#e40046" stroke-width="8" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="relative z-10 space-y-32">
+
+            <section class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl border-l-[10px] border-[#e40046] flex flex-col md:flex-row items-center gap-10 relative overflow-hidden">
+                <div class="flex-shrink-0 flex flex-col items-center">
+                    <div class="sprite-wrapper w-[155px] h-[320px]">
+                        <!-- Recorte usando IMG estándar para evitar bloqueos del navegador en local -->
+                        <img src="Gemini_Generated_Image_ii3t2vii3t2vii3t.png" class="absolute max-w-none" style="width: 1000px; left: -20px; top: -10px;" alt="Dra. Magenta">
+                    </div>
+                    <span class="block text-sm font-black text-[#002d72] mt-3 uppercase tracking-wider">Dra. Magenta</span>
+                </div>
+                <div class="flex-grow space-y-5">
+                    <span class="bg-red-50 text-[#e40046] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full border border-red-200">
+                        Punto de Partida
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-[#002d72] leading-tight">¡Bienvenidos a la Ruta de la Integridad!</h2>
+                    <p class="text-slate-700 text-lg leading-relaxed">
+                        Hola, soy la <strong>Dra. Magenta</strong>. En LaCardio nos rige la transparencia institucional[cite: 1]. Nuestro proceso de compras garantiza que salvemos vidas mediante la gestión eficiente y ética de los recursos corporativos[cite: 1].
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-3">
+                        <div class="bg-slate-50 border-t-4 border-[#002d72] p-4 rounded-xl shadow-sm">
+                            <span class="font-bold text-[#002d72] text-sm block mb-1">Eficiencia</span>
+                            <span class="text-xs text-slate-600">Uso responsable de los recursos de la institución[cite: 1].</span>
+                        </div>
+                        <div class="bg-slate-50 border-t-4 border-[#e40046] p-4 rounded-xl shadow-sm">
+                            <span class="font-bold text-[#e40046] text-sm block mb-1">Transparencia</span>
+                            <span class="text-xs text-slate-600">Cero acuerdos verbales y mitigación total del riesgo[cite: 1].</span>
+                        </div>
+                        <div class="bg-slate-50 border-t-4 border-[#002d72] p-4 rounded-xl shadow-sm">
+                            <span class="font-bold text-slate-800 text-sm block mb-1">Selección Objetiva</span>
+                            <span class="text-xs text-slate-600">Asegurar la continuidad con los mejores aliados[cite: 1].</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border border-slate-200 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 left-0 h-2.5 bg-[#002d72]"></div>
+                        <span class="bg-blue-50 text-[#002d72] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full inline-block mb-3 border border-blue-200">
+                            Fase 1: Etapa Precontractual
+                        </span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-[#002d72] mb-4">La Planeación de la Necesidad</h3>
+
+                        <!-- Ambiente Seguro: Sala de Espera (Top-Left of 2x2 grid) -->
+                        <div class="relative h-[250px] w-full rounded-2xl overflow-hidden border-4 border-[#002d72] shadow-inner mb-6">
+                            <img src="Gemini_Generated_Image_t0of6zt0of6zt0of.png" class="absolute w-[200%] h-[200%] max-w-none object-cover" style="left: 0%; top: 0%;" alt="Sala de Espera">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#002d72]/90 via-[#002d72]/30 to-transparent flex flex-col justify-end p-6">
+                                <h4 class="text-white text-lg font-bold flex items-center gap-2">
+                                    <i class="fa-solid fa-chair text-[#e40046]"></i> Ambiente: Sala de Espera y Pasillos
+                                </h4>
+                                <p class="text-slate-200 text-xs">Aquí nace la necesidad técnica y la evaluación inicial del mercado[cite: 1].</p>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-700 mb-5 leading-relaxed">
+                            Nuestra historia inicia en los pasillos de LaCardio. El <strong>Enfermero Amarillo</strong> identifica la necesidad de adquirir insumos o servicios para garantizar la atención[cite: 1]. Para esto, aplicamos las siguientes directrices clave:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-slate-700">
+                            <div class="p-4 bg-[#fefefefe] rounded-xl border-l-4 border-[#002d72] shadow-sm">
+                                <span class="font-bold text-[#002d72] block mb-1 text-base">Estudio de Mercado</span>
+                                Análisis de ofertas previas y cotizaciones comerciales que definan precios de referencia justos[cite: 1].
+                            </div>
+                            <div class="p-4 bg-[#fefefefe] rounded-xl border-l-4 border-[#e40046] shadow-sm">
+                                <span class="font-bold text-[#e40046] block mb-1 text-base">Invitación Privada</span>
+                                Modalidad formal mediante la cual se invita a proveedores idóneos a presentar propuestas claras[cite: 1].
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personaje Enfermero Amarillo de Alta Definición -->
+                <div class="lg:col-span-4 flex flex-col items-center">
+                    <div class="p-6 bg-white rounded-3xl shadow-2xl border-2 border-[#002d72] text-center w-full max-w-sm flex flex-col items-center">
+                        <img src="Enfermero rosa.png" class="w-full max-w-[260px] h-[320px] object-contain transition duration-300 hover:scale-105" alt="Enfermero Amarillo">
+                        <h4 class="text-xl font-extrabold text-[#002d72] mt-4">Enfermero Amarillo</h4>
+                        <p class="text-xs text-[#e40046] font-bold uppercase tracking-wider mt-1">Líder de Etapa Precontractual[cite: 1]</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Personaje Enfermera Rosa -->
+                <div class="lg:col-span-4 flex flex-col items-center order-last lg:order-first">
+                    <div class="p-6 bg-white rounded-3xl shadow-2xl border-2 border-[#e40046] text-center w-full max-w-sm">
+                        <div class="sprite-wrapper w-[155px] h-[210px] mb-4">
+                            <img src="Gemini_Generated_Image_ii3t2vii3t2vii3t.png" class="absolute max-w-none" style="width: 1000px; left: -815px; top: -15px;" alt="Enfermera Rosa">
+                        </div>
+                        <h4 class="text-xl font-extrabold text-[#002d72]">Enfermera Rosa</h4>
+                        <p class="text-xs text-[#e40046] font-bold uppercase tracking-wider mt-1">Garantías, Contratos y SARIC[cite: 1]</p>
+                    </div>
+                </div>
+
+                <!-- Información y Ambiente -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border border-slate-200 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 left-0 h-2.5 bg-[#e40046]"></div>
+                        <span class="bg-red-50 text-[#e40046] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full inline-block mb-3 border border-red-200">
+                            Fase 2: Etapa Contractual
+                        </span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-[#002d72] mb-4">Garantías y Formalización Escrita</h3>
+
+                        <!-- Ambiente Seguro: Recepción (Bottom-Right of 2x2 grid) -->
+                        <div class="relative h-[250px] w-full rounded-2xl overflow-hidden border-4 border-[#002d72] shadow-inner mb-6">
+                            <img src="Gemini_Generated_Image_t0of6zt0of6zt0of.png" class="absolute w-[200%] h-[200%] max-w-none object-cover" style="left: -100%; top: -100%;" alt="Recepción">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#002d72]/90 via-[#002d72]/30 to-transparent flex flex-col justify-end p-6">
+                                <h4 class="text-white text-lg font-bold flex items-center gap-2">
+                                    <i class="fa-solid fa-file-signature text-[#e40046]"></i> Ambiente: Recepción Central y Legalización
+                                </h4>
+                                <p class="text-slate-200 text-xs">Punto donde se configuran las pólizas y se firman los acuerdos formales[cite: 1].</p>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-700 mb-5 leading-relaxed">
+                            Al formalizar la compra en Recepción, la <strong>Enfermera Rosa</strong> vigila el cumplimiento de las políticas de riesgo contractual[cite: 1]:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div class="bg-[#fefefefe] border-l-4 border-amber-500 p-5 rounded-xl shadow-sm">
+                                <div class="flex items-center gap-2 text-amber-800 font-bold mb-2">
+                                    <i class="fa-solid fa-triangle-exclamation text-amber-500 text-lg"></i>
+                                    <span class="text-base text-[#002d72]">Regla de Oro del Anticipo</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    El anticipo máximo es de un <strong>30%</strong>. Cualquier suma superior debe ser aprobada previamente por la <strong>Dirección Financiera</strong>[cite: 1].
+                                </p>
+                            </div>
+                            <div class="bg-[#fefefefe] border-l-4 border-blue-600 p-5 rounded-xl shadow-sm">
+                                <div class="flex items-center gap-2 text-blue-800 font-bold mb-2">
+                                    <i class="fa-solid fa-shield-halved text-blue-600 text-lg"></i>
+                                    <span class="text-base text-[#002d72]">Programa SARIC</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Aseguramiento que centraliza la estructuración, emisión y el control de todas las pólizas exigidas[cite: 1].
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-[#002d72] text-white rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden border-b-8 border-[#e40046]">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_85%_85%,rgba(228,0,70,0.15),transparent)]"></div>
+                <div class="relative z-10 max-w-5xl mx-auto">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-calculator text-[#e40046] text-2xl animate-bounce"></i>
+                        <span class="text-[#e40046] font-extrabold uppercase text-xs tracking-widest block">Herramienta de Control Financiero</span>
+                    </div>
+                    <h3 class="text-3xl font-black mb-4">Calculadora de Límites de Contrato</h3>
+                    <p class="text-blue-100 text-sm md:text-base mb-8 max-w-3xl">
+                        Ingresa el valor total estimado del contrato en COP para calcular el anticipo estándar permitido (30%) y el límite legal máximo de adición presupuestal (100%)[cite: 1].
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                        <div class="bg-[#001e4d] p-5 rounded-2xl border border-blue-900 shadow-md">
+                            <label class="block text-xs font-bold uppercase text-slate-300 mb-3 tracking-wider">Valor del Contrato (COP)</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-2.5 text-slate-400 font-bold">$</span>
+                                <input id="contractValue" type="number" value="150000000" class="w-full bg-[#002d72] border-2 border-blue-800 rounded-xl py-2.5 pl-8 pr-4 text-white font-extrabold focus:outline-none focus:border-[#e40046] transition text-lg" oninput="calculateLimits()">
+                            </div>
+                        </div>
+                        <div class="bg-[#001e4d] p-5 rounded-2xl border border-blue-900 shadow-md text-center">
+                            <span class="block text-xs text-slate-300 font-bold uppercase mb-2 tracking-wider">Anticipo Máximo Regular (30%)</span>
+                            <span id="anticipoMax" class="text-2xl md:text-3xl font-black text-[#e40046] block">$ 45.000.000</span>
+                        </div>
+                        <div class="bg-[#001e4d] p-5 rounded-2xl border border-blue-900 shadow-md text-center font-bold">
+                            <span class="block text-xs text-slate-300 font-bold uppercase mb-2 tracking-wider">Adición Presupuestal Máxima (100%)</span>
+                            <span id="adicionMax" class="text-2xl md:text-3xl font-black text-blue-400 block">$ 150.000.000</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Información y Ambiente -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border border-slate-200 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 left-0 h-2.5 bg-[#002d72]"></div>
+                        <span class="bg-blue-50 text-[#002d72] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full inline-block mb-3 border border-blue-200">
+                            Fase 3: Etapa de Ejecución
+                        </span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-[#002d72] mb-4">Supervisión, Interventoría y Otrosí</h3>
+
+                        <!-- Ambiente Seguro: Servidores (Top-Right of 2x2 grid) -->
+                        <div class="relative h-[250px] w-full rounded-2xl overflow-hidden border-4 border-[#002d72] shadow-inner mb-6">
+                            <img src="Gemini_Generated_Image_t0of6zt0of6zt0of.png" class="absolute w-[200%] h-[200%] max-w-none object-cover" style="left: -100%; top: 0%;" alt="Servidores">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#002d72]/90 via-[#002d72]/30 to-transparent flex flex-col justify-end p-6">
+                                <h4 class="text-white text-lg font-bold flex items-center gap-2">
+                                    <i class="fa-solid fa-server text-[#e40046]"></i> Ambiente: Centro de Control y Servidores
+                                </h4>
+                                <p class="text-slate-200 text-xs">Vigilancia técnica activa y gestión operativa de contratos en ejecución[cite: 1].</p>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-700 mb-5 leading-relaxed">
+                            Desde el Centro de Control de LaCardio, el <strong>Supervisor de Bata Blanca</strong> asegura que cada proveedor cumpla rigurosamente lo pactado[cite: 1]:
+                        </p>
+
+                        <div class="space-y-4 text-sm text-slate-700">
+                            <div class="flex items-start gap-3.5 p-4 bg-blue-50/50 rounded-xl border border-blue-100">
+                                <i class="fa-solid fa-circle-check text-[#002d72] mt-1 text-lg"></i>
+                                <div class="text-[#002d72]"><strong class="text-base block mb-0.5">El Supervisor de Contrato:</strong> Rol técnico obligatorio para hacer el seguimiento técnico, administrativo y operativo[cite: 1].</div>
+                            </div>
+                            <div class="flex items-start gap-3.5 p-4 bg-red-50/50 rounded-xl border border-red-100">
+                                <i class="fa-solid fa-triangle-exclamation text-[#e40046] mt-1 text-lg"></i>
+                                <div class="text-[#e40046]"><strong class="text-base block mb-0.5">El Otrosí:</strong> Instrumento para cambiar plazos o condiciones de ejecución vigentes, <strong>¡pero nunca alterará el objeto contractual!</strong>[cite: 1]</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personaje Supervisor -->
+                <div class="lg:col-span-4 flex flex-col items-center">
+                    <div class="p-6 bg-white rounded-3xl shadow-2xl border-2 border-[#002d72] text-center w-full max-w-sm">
+                        <div class="sprite-wrapper w-[155px] h-[185px] mb-4">
+                            <img src="Gemini_Generated_Image_ii3t2vii3t2vii3t.png" class="absolute max-w-none" style="width: 1000px; left: -470px; top: -305px;" alt="Supervisor">
+                        </div>
+                        <h4 class="text-xl font-extrabold text-[#002d72]">Supervisor Técnico</h4>
+                        <p class="text-xs text-[#e40046] font-bold uppercase tracking-wider mt-1">Control Operativo e Interventoría[cite: 1]</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Personaje El Guardián -->
+                <div class="lg:col-span-4 flex flex-col items-center order-last lg:order-first">
+                    <div class="p-6 bg-white rounded-3xl shadow-2xl border-2 border-slate-700 text-center w-full max-w-sm">
+                        <div class="sprite-wrapper w-[160px] h-[320px] mb-4">
+                            <img src="Gemini_Generated_Image_ii3t2vii3t2vii3t.png" class="absolute max-w-none" style="width: 1000px; left: -215px; top: -10px;" alt="El Guardián">
+                        </div>
+                        <h4 class="text-xl font-extrabold text-[#002d72]">El Guardián</h4>
+                        <p class="text-xs text-[#e40046] font-bold uppercase tracking-wider mt-1">Cultura de Transparencia[cite: 1]</p>
+                    </div>
+                </div>
+
+                <!-- Información de Ética Organizacional -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border border-red-100 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 left-0 h-2.5 bg-[#e40046]"></div>
+                        <span class="bg-red-50 text-[#e40046] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full inline-block mb-3 border border-red-200">
+                            Ética y Buen Gobierno
+                        </span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-[#002d72] mb-4">Cero Excepciones Informales</h3>
+                        <p class="text-slate-700 leading-relaxed mb-5">
+                            El Guardián nos recuerda las reglas inquebrantables del Código de Ética y Buen Gobierno de LaCardio para erradicar delitos como la corrupción privada[cite: 1]:
+                        </p>
+                        <div class="bg-red-50 border-l-4 border-[#e40046] p-5 rounded-r-2xl">
+                            <h4 class="font-bold text-[#e40046] text-lg mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-ban"></i> ¡No a las Autorizaciones Verbales!
+                            </h4>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                Toda autorización, para ser válida, debe quedar registrada formalmente en la herramienta institucional o mediante correo electrónico corporativo competente[cite: 1]. Las excepciones informales no son toleradas[cite: 1].
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-3xl p-8 md:p-12 shadow-2xl border border-slate-200">
+                <div class="flex items-center gap-2 mb-3">
+                    <i class="fa-solid fa-trophy text-amber-500 text-2xl animate-bounce"></i>
+                    <span class="text-[#002d72] font-extrabold uppercase text-xs tracking-widest block">Trivia de Certificación</span>
+                </div>
+                <h3 class="text-3xl font-extrabold text-[#002d72] mb-3">Desafío: Soy Integridad LaCardio</h3>
+                <p class="text-slate-600 text-sm md:text-base mb-8">
+                    Completa este breve test interactivo basado en las directrices de contratación de nuestra institución para obtener tu insignia virtual de Guardián de la Integridad[cite: 1].
+                </p>
+                
+                <div id="trivia-container" class="space-y-6 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <!-- Pregunta 1 -->
+                    <div class="trivia-question" id="q1">
+                        <p class="font-extrabold text-lg text-slate-800 mb-4">1. ¿Cuál es el porcentaje máximo permitido de anticipo sin requerir la aprobación de la Dirección Financiera?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="checkAnswer(1, 'A', this)" class="bg-white hover:bg-red-50 text-slate-700 font-bold py-4 px-5 rounded-xl text-left border-2 border-slate-200 transition focus:outline-none">A) 50% del valor total</button>
+                            <button onclick="checkAnswer(1, 'B', this)" class="bg-white hover:bg-red-50 text-slate-700 font-bold py-4 px-5 rounded-xl text-left border-2 border-slate-200 transition focus:outline-none">B) 30% del valor total[cite: 1]</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 2 -->
+                    <div class="trivia-question hidden" id="q2">
+                        <p class="font-extrabold text-lg text-slate-800 mb-4">2. El Otrosí es un documento que sirve para modificar condiciones del contrato vigente, pero ¿qué cláusula nunca podrá cambiar?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="checkAnswer(2, 'A', this)" class="bg-white hover:bg-red-50 text-slate-700 font-bold py-4 px-5 rounded-xl text-left border-2 border-slate-200 transition focus:outline-none">A) El plazo de ejecución o prórroga</button>
+                            <button onclick="checkAnswer(2, 'B', this)" class="bg-white hover:bg-red-50 text-slate-700 font-bold py-4 px-5 rounded-xl text-left border-2 border-slate-200 transition focus:outline-none">B) El objeto principal del contrato[cite: 1]</button>
+                        </div>
+                    </div>
+
+                    <!-- Pregunta 3 -->
+                    <div class="trivia-question hidden" id="q3">
+                        <p class="font-extrabold text-lg text-slate-800 mb-4">3. ¿Es válida una autorización informal de tipo verbal realizada por un directivo?</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button onclick="checkAnswer(3, 'A', this)" class="bg-white hover:bg-red-50 text-slate-700 font-bold py-4 px-5 rounded-xl text-left border-2 border-slate-200 transition focus:outline-none">A) No, solo son válidas las registradas en Almera o en correos corporativos autorizados[cite: 1]</button>
+                            <button onclick="checkAnswer(3, 'B', this)" class="bg-white hover:bg-red-50 text-slate-700 font-bold py-4 px-5 rounded-xl text-left border-2 border-slate-200 transition focus:outline-none">B) Sí, si la emite un director de área</button>
+                        </div>
+                    </div>
+
+                    <div id="trivia-feedback" class="hidden p-4 rounded-xl text-center font-bold text-lg"></div>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Ambiente e Información -->
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl border border-slate-200 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 left-0 h-2.5 bg-[#002d72]"></div>
+                        <span class="bg-blue-50 text-[#002d72] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full inline-block mb-3 border border-blue-200">
+                            Paso Final: Liquidación y Cierre
+                        </span>
+                        <h3 class="text-2xl md:text-3xl font-extrabold text-[#002d72] mb-4">Liquidación de Contratos</h3>
+
+                        <!-- Ambiente Seguro: Exterior (Bottom-Left of 2x2 grid) -->
+                        <div class="relative h-[250px] w-full rounded-2xl overflow-hidden border-4 border-[#002d72] shadow-inner mb-6">
+                            <img src="Gemini_Generated_Image_t0of6zt0of6zt0of.png" class="absolute w-[200%] h-[200%] max-w-none object-cover" style="left: 0%; top: -100%;" alt="Exterior Nocturno">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#002d72]/90 via-[#002d72]/30 to-transparent flex flex-col justify-end p-6">
+                                <h4 class="text-white text-lg font-bold flex items-center gap-2">
+                                    <i class="fa-solid fa-moon text-[#e40046]"></i> Ambiente: Exterior Nocturno LaCardio
+                                </h4>
+                                <p class="text-slate-200 text-xs">Cierre del ciclo de compras con total transparencia y legalidad[cite: 1].</p>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-700 mb-5 leading-relaxed">
+                            Al finalizar el contrato, el ciclo se cierra de forma legal con la <strong>Liquidación</strong>[cite: 1]. La mascota del equipo y el Supervisor validan todos los entregables antes de archivar el expediente institucional en nuestra base de datos corporativa.
+                        </p>
+                        
+                        <div class="bg-red-50 border border-red-100 text-[#e40046] rounded-2xl p-5 flex gap-4 items-start shadow-md">
+                            <i class="fa-solid fa-heart-pulse text-2xl mt-1 animate-pulse"></i>
+                            <span class="text-sm md:text-base font-bold text-slate-800">
+                                ¡Gran trabajo! Siguiendo esta ruta con transparencia, mantenemos vivo el latido ético que nos define. Toda la documentación de soporte reside formalmente en <strong class="text-[#002d72]">Almera</strong>[cite: 1].
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personaje Mascota de la Integridad -->
+                <div class="lg:col-span-4 flex flex-col items-center">
+                    <div class="p-6 bg-white rounded-3xl shadow-2xl border-2 border-slate-700 text-center w-full max-w-sm">
+                        <div class="sprite-wrapper w-[130px] h-[185px] mb-4 animate-bounce">
+                            <img src="Gemini_Generated_Image_ii3t2vii3t2vii3t.png" class="absolute max-w-none" style="width: 1000px; left: -835px; top: -305px;" alt="Mascota">
+                        </div>
+                        <h4 class="text-xl font-extrabold text-[#002d72]">Mascota de la Integridad</h4>
+                        <p class="text-xs text-[#e40046] font-bold uppercase tracking-wider mt-1">Símbolo del Buen Gobierno</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t-[6px] border-[#e40046] text-center">
+        <div class="max-w-4xl mx-auto px-4 space-y-6">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-widest uppercase">Soy Integridad LaCardio</h2>
+            <p class="text-sm md:text-base max-w-2xl mx-auto text-slate-400 leading-relaxed">
+                Toda la documentación, formatos, actas de liquidación e instructivos se encuentran cargados oficialmente en la plataforma institucional <strong>Almera</strong>[cite: 1].
+            </p>
+            <div class="text-xs text-slate-500 font-light">
+                © 2026 Fundación Cardioinfantil - Instituto de Cardiología. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cálculo interactivo de límites de contrato
+        function calculateLimits() {
+            const val = parseFloat(document.getElementById('contractValue').value) || 0;
+            const anticipo = val * 0.3;
+            const adicion = val;
+            
+            document.getElementById('anticipoMax').innerText = '$ ' + anticipo.toLocaleString('es-CO', {maximumFractionDigits: 0});
+            document.getElementById('adicionMax').innerText = '$ ' + adicion.toLocaleString('es-CO', {maximumFractionDigits: 0});
+        }
+
+        // Lógica de la Trivia "Soy Integridad"
+        let currentQuestion = 1;
+        const answers = {
+            1: 'B',
+            2: 'B',
+            3: 'A'
+        };
+
+        function checkAnswer(qNum, opt, button) {
+            const correctOpt = answers[qNum];
+            const feedback = document.getElementById('trivia-feedback');
+            
+            // Deshabilitar otros botones del paso actual temporalmente
+            const currentButtons = button.parentElement.querySelectorAll('button');
+            currentButtons.forEach(btn => btn.disabled = true);
+
+            if(opt === correctOpt) {
+                button.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+                feedback.innerText = "¡Correcto! Excelente respuesta.";
+                feedback.className = "p-4 rounded-xl text-center font-bold text-lg bg-emerald-100 text-emerald-800 border border-emerald-300 mt-4";
+            } else {
+                button.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800');
+                feedback.innerText = "Incorrecto. Repasa la directriz e inténtalo de nuevo.";
+                feedback.className = "p-4 rounded-xl text-center font-bold text-lg bg-rose-100 text-rose-800 border border-rose-300 mt-4";
+                
+                // Rehabilitar botones en caso de fallo para permitir reintentar
+                setTimeout(() => {
+                    feedback.className = "hidden";
+                    currentButtons.forEach(btn => {
+                        btn.disabled = false;
+                        btn.classList.remove('bg-rose-100', 'border-rose-500', 'text-rose-800');
+                    });
+                }, 1500);
+                return;
+            }
+
+            setTimeout(() => {
+                feedback.className = "hidden";
+                document.getElementById('q' + qNum).classList.add('hidden');
+                currentQuestion++;
+                
+                const nextQ = document.getElementById('q' + currentQuestion);
+                if(nextQ) {
+                    nextQ.classList.remove('hidden');
+                } else {
+                    const container = document.getElementById('trivia-container');
+                    container.innerHTML = `
+                        <div class="text-center py-8 space-y-5">
+                            <i class="fa-solid fa-ribbon text-amber-500 text-6xl animate-bounce"></i>
+                            <h4 class="text-2xl font-extrabold text-[#002d72] uppercase">¡Felicidades, eres un Guardián de la Integridad!</h4>
+                            <p class="text-slate-600 max-w-lg mx-auto">Has demostrado un conocimiento impecable sobre el Manual de Compras y Contratación de LaCardio[cite: 1]. ¡Gracias por proteger la ética y los recursos institucionales!</p>
+                            <button onclick="location.reload()" class="bg-[#002d72] hover:bg-[#e40046] text-white font-bold py-3 px-8 rounded-full transition shadow-md uppercase tracking-wider text-sm">Volver a Empezar</button>
+                        </div>
+                    `;
+                }
+            }, 1800);
+        }
+
+        // Ejecutar cálculo por defecto al cargar la página
+        window.onload = function() {
+            calculateLimits();
+        };
+    </script>
+</body>
+</html>
